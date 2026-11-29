@@ -987,7 +987,7 @@ FROM superstore_clean
 GROUP BY
     Customer_ID,
     Customer_Name
-ORDER BY Profit_Margin DESC;er by profit_margin desc
+ORDER BY Profit_Margin DESC
 ```
 
 Task 27 — Unprofitable Customers <br>
@@ -1154,6 +1154,234 @@ FROM RankedCustomers
 WHERE Sales_Rank <= CEILING(Total_Customer_Count * 0.20)
 ```
 
+Task 32 — Customer Sales by Product Category  <br>
+Calculate each customer's Sales and Profit by Category. <br>
+Display Customer_ID, Customer_Name, Category, Total_Sales, and Total_Profit. <br>
+Sort by Customer_ID and Total_Sales descending.  <br>
+
+```sql
+select Customer_ID,
+Customer_Name,
+category,
+sum(sales) as Total_Sales,
+sum(profit) as Total_Profit
+from superstore_clean    
+group by customer_id,
+customer_name,
+category
+order by Customer_ID,total_sales desc
+```
+
+Task 33 — Most Purchased Category per Customer <br>
+Identify each customer's highest-revenue Category. <br>
+Display Customer_ID, Customer_Name, Category, Total_Sales, and Category_Rank.  <br>
+
+```sql
+with Total_Sales_Table as(
+select 
+Customer_ID,
+Customer_Name,
+category,
+sum(sales) as Total_Sales
+from superstore_clean    
+group by 
+customer_id,
+customer_name,
+category)
+
+select 
+Customer_ID,
+Customer_Name,
+category,
+Total_Sales,
+row_number() over (partition by customer_id  order by Total_sales desc) as Category_Rank
+from Total_Sales_Table
+```
+
+Task 34 — Customer Inactivity Classification  <br>
+Classify customers based on the number of days since their last purchase.  <br>
+Use the following definitions:	  <br>
+0–90 day ---> Active <br>
+91–180 days ---> At Risk <br>
+181–365 days ---> High Risk <br>
+More than 365 days --->	Dormant <br>
+Display Customer_ID, Customer_Name, Last_Purchase_Date, Recency_Days, and Customer_Status. <br>
+
+```sql
+with CustomerRecency as (
+
+select
+Customer_ID,
+Customer_Name,
+MAX(Order_Date) AS Last_Purchase_Date,
+datediff(day,MAX(Order_Date),MAX(MAX(Order_Date)) OVER ()) as Recency_Days
+FROM superstore_clean
+GROUP BY Customer_ID, Customer_Name
+)
+select
+Customer_ID,
+Customer_Name,
+Last_Purchase_Date,
+Recency_Days,
+case
+when Recency_Days < 91 then 'Active'
+when Recency_Days <= 180 then 'At risk'
+when Recency_Days <= 365 then 'High Risk'
+else 'Dorminant'
+end as Customer_Status
+from CustomerRecency
+order by Recency_Days desc, Customer_ID
+```
+
+Task 35 — Customer Status Distribution  <br>
+Calculate the number and percentage of customers in each inactivity group:  <br>
+•	Active <br>
+•	At Risk <br>
+•	High Risk <br>
+•	Dormant <br>
+Display Customer_Status, Customer_Count, and Customer_Percentage.  <br>
+
+```sql
+with CustomerRecency as (
+
+select
+Customer_ID,
+Customer_Name,
+MAX(Order_Date) AS Last_Purchase_Date,
+datediff(day,MAX(Order_Date),MAX(MAX(Order_Date)) OVER ()) as Recency_Days
+FROM superstore_clean
+GROUP BY Customer_ID, Customer_Name
+),
+Customer_Status_Table as (
+select
+Customer_ID,
+Customer_Name,
+Last_Purchase_Date,
+Recency_Days,
+case
+when Recency_Days < 91 then 'Active'
+when Recency_Days <= 180 then 'At risk'
+when Recency_Days <= 365 then 'High Risk'
+else 'Dorminant'
+end as Customer_Status
+from CustomerRecency)
+select 
+customer_status,
+count(*) as Customer_Count,
+cast(count(*) * 100.0 / sum(count(*)) OVER () as decimal(10, 2)) as Customer_Percentage
+from Customer_Status_Table
+group by Customer_Status
+```
+
+Task 36 — High-Risk Customer Identification <br>
+Identify customers classified as High Risk or Dormant. <br>
+Display: <br>
+•	Customer_ID <br>
+•	Customer_Name <br>
+•	Last_Purchase_Date <br>
+•	Recency_Days <br>
+•	Total_Sales <br>
+•	Total_Profit <br>
+•	Order_Count <br>
+Sort by Recency_Days descending. <br>
+
+```sql
+with CustomerRecency as (
+
+select
+Customer_ID,
+Customer_Name,
+MAX(Order_Date) AS Last_Purchase_Date,
+datediff(day,MAX(Order_Date),MAX(MAX(Order_Date)) OVER ()) as Recency_Days,
+sum(sales) as Total_Sales,
+sum(profit) as Total_Profit,
+count(distinct Order_ID) as Order_Count
+FROM superstore_clean
+GROUP BY Customer_ID, Customer_Name
+),
+Customer_Status_Table as (
+select
+Customer_ID,
+Customer_Name,
+Last_Purchase_Date,
+Recency_Days,
+total_sales,
+total_profit,
+order_count,
+case
+when Recency_Days < 91 then 'Active'
+when Recency_Days <= 180 then 'At risk'
+when Recency_Days <= 365 then 'High Risk'
+else 'Dorminant'
+end as Customer_Status
+from CustomerRecency
+)
+select Customer_ID,
+Customer_Name,
+Last_Purchase_Date,
+Recency_Days,
+customer_status,
+total_sales,
+total_profit,
+order_count
+from Customer_Status_Table
+where Customer_Status='High Risk' or Customer_Status='Dorminant'
+order by Recency_Days desc
+```
+
+Task 37 — Inactivity Risk by Segment <br>
+Analyze customer inactivity status across Consumer, Corporate, and Home Office segments. <br>
+Display Segment, Customer_Status, Customer_Count, and Customer_Percentage. <br>
+This will help identify which customer segments have the highest inactivity risk. <br>
+Important: These are inactivity-based risk classifications, not confirmed churn events. The dataset does not contain an actual churn indicator.  
+
+
+```sql
+WITH DatasetMaxDate AS (
+SELECT MAX(Order_Date) AS Reference_Date
+FROM superstore_clean
+),
+CustomerSegmentRecency AS (
+SELECT
+s.Segment,
+s.Customer_ID,
+DATEDIFF(day, MAX(s.Order_Date), d.Reference_Date) AS Recency_Days
+FROM superstore_clean AS s
+CROSS JOIN DatasetMaxDate AS d
+GROUP BY s.Segment, s.Customer_ID, d.Reference_Date
+),
+CustomerStatusTable AS (
+SELECT
+Segment,
+Customer_ID,
+CASE
+WHEN Recency_Days <= 90 THEN 'Active'
+WHEN Recency_Days <= 180 THEN 'At Risk'
+WHEN Recency_Days <= 365 THEN 'High Risk'
+ELSE 'Dormant'
+END AS Customer_Status
+FROM CustomerSegmentRecency
+),
+SegmentStatusCounts AS (
+SELECT
+Segment,
+Customer_Status,
+COUNT(DISTINCT Customer_ID) AS Customer_Count
+FROM CustomerStatusTable
+GROUP BY Segment, Customer_Status
+)
+SELECT
+Segment,
+Customer_Status,
+Customer_Count,
+CAST(
+Customer_Count * 100.0
+/ NULLIF(SUM(Customer_Count) OVER (PARTITION BY Segment), 0)
+AS DECIMAL(10, 2)
+) AS Customer_Percentage
+FROM SegmentStatusCounts
+ORDER BY Segment, Customer_Status
+```
 
 
 
