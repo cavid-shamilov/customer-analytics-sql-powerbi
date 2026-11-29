@@ -1227,7 +1227,7 @@ case
 when Recency_Days < 91 then 'Active'
 when Recency_Days <= 180 then 'At risk'
 when Recency_Days <= 365 then 'High Risk'
-else 'Dorminant'
+else 'Dormant'
 end as Customer_Status
 from CustomerRecency
 order by Recency_Days desc, Customer_ID
@@ -1262,7 +1262,7 @@ case
 when Recency_Days < 91 then 'Active'
 when Recency_Days <= 180 then 'At risk'
 when Recency_Days <= 365 then 'High Risk'
-else 'Dorminant'
+else 'Dormant'
 end as Customer_Status
 from CustomerRecency)
 select 
@@ -1312,7 +1312,7 @@ case
 when Recency_Days < 91 then 'Active'
 when Recency_Days <= 180 then 'At risk'
 when Recency_Days <= 365 then 'High Risk'
-else 'Dorminant'
+else 'Dormant'
 end as Customer_Status
 from CustomerRecency
 )
