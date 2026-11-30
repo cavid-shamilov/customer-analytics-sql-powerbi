@@ -1539,7 +1539,11 @@ WITH CustomerRFM AS (
 SELECT
 Customer_ID,
 Customer_Name,
-DATEDIFF(day, MAX(Order_Date), MAX(MAX(Order_Date)) OVER ()) AS Recency,
+DATEDIFF(
+DAY,
+MAX(Order_Date),
+MAX(MAX(Order_Date)) OVER ()
+) AS Recency,
 COUNT(DISTINCT Order_ID) AS Frequency,
 SUM(Sales) AS Monetary,
 SUM(Profit) AS Customer_Profit
@@ -1554,23 +1558,16 @@ Recency,
 Frequency,
 Monetary,
 Customer_Profit,
-NTILE(5) OVER (ORDER BY Recency DESC, Customer_ID ASC) AS R_Score,
-NTILE(5) OVER (ORDER BY Frequency ASC, Customer_ID ASC) AS F_Score,
-NTILE(5) OVER (ORDER BY Monetary ASC, Customer_ID ASC) AS M_Score
+NTILE(5) OVER (
+ORDER BY Recency DESC, Customer_ID ASC
+) AS R_Score,
+NTILE(5) OVER (
+ORDER BY Frequency ASC, Customer_ID ASC
+) AS F_Score,
+NTILE(5) OVER (
+ORDER BY Monetary ASC, Customer_ID ASC
+) AS M_Score
 FROM CustomerRFM
-),
-RFMCombined AS (
-SELECT
-Customer_ID,
-Recency,
-Frequency,
-Monetary,
-Customer_Profit,
-R_Score,
-F_Score,
-M_Score,
-R_Score + F_Score + M_Score AS RFM_Score
-FROM RFMScores
 ),
 RFMSegmented AS (
 SELECT
@@ -1580,66 +1577,99 @@ Frequency,
 Monetary,
 Customer_Profit,
 CASE
-WHEN RFM_Score >= 13 THEN 'Champions'
-WHEN RFM_Score >= 10 THEN 'Loyal Customers'
-WHEN RFM_Score >= 7 THEN 'Potential Loyalists'
-WHEN RFM_Score >= 5 THEN 'At Risk'
-ELSE 'Lost'
+WHEN R_Score >= 4 AND F_Score >= 4 AND M_Score >= 4
+THEN 'Champions'
+WHEN F_Score >= 4 AND M_Score >= 3
+THEN 'Loyal Customers'
+WHEN R_Score >= 4 AND F_Score BETWEEN 2 AND 3
+THEN 'Potential Loyalists'
+WHEN R_Score >= 4 AND F_Score = 1
+THEN 'New Customers'
+WHEN R_Score <= 2 AND F_Score >= 3
+THEN 'At Risk'
+WHEN R_Score <= 2 AND F_Score <= 2
+THEN 'Hibernating'
+ELSE 'Others'
 END AS RFM_Segment
-FROM RFMCombined
+FROM RFMScores
 )
 SELECT
 RFM_Segment,
 COUNT(DISTINCT Customer_ID) AS Customer_Count,
-CAST(AVG(CAST(Recency AS DECIMAL(10, 2))) AS DECIMAL(10, 2)) AS Average_Recency,
-CAST(AVG(CAST(Frequency AS DECIMAL(10, 2))) AS DECIMAL(10, 2)) AS Average_Frequency,
-CAST(AVG(Monetary) AS DECIMAL(18, 2)) AS Average_Monetary,
-CAST(SUM(Monetary) AS DECIMAL(18, 2)) AS Total_Sales,
-CAST(SUM(Customer_Profit) AS DECIMAL(18, 2)) AS Total_Profit
+CAST(AVG(CAST(Recency AS DECIMAL(10,2))) AS DECIMAL(10,2))
+AS Average_Recency,
+CAST(AVG(CAST(Frequency AS DECIMAL(10,2))) AS DECIMAL(10,2))
+AS Average_Frequency,
+CAST(AVG(Monetary) AS DECIMAL(18,2))
+AS Average_Monetary,
+CAST(SUM(Monetary) AS DECIMAL(18,2))
+AS Total_Sales,
+CAST(SUM(Customer_Profit) AS DECIMAL(18,2))
+AS Total_Profit
 FROM RFMSegmented
 GROUP BY RFM_Segment
 ORDER BY Total_Sales DESC
 ```
-
-
 Task 43 — Top 10 RFM Customers  <br>
 Identify the 10 highest-value customers based on RFM_Score.   <br>
 Display Customer_ID, Customer_Name, Recency, Frequency, Monetary, R_Score, F_Score, M_Score, and RFM_Score.   <br>
 Sort by RFM_Score descending, then Monetary descending.   <br>
 
 ```sql
-with RFM_table as (
-select
+
+WITH RFM_table AS (
+SELECT
 Customer_ID,
 Customer_Name,
-datediff(day,MAX(Order_Date),MAX(MAX(Order_Date)) OVER ()) as Recency,
-count(distinct Order_ID) as Frequency,
-sum(sales) as Monetary
+DATEDIFF(
+DAY,
+MAX(Order_Date),
+MAX(MAX(Order_Date)) OVER ()
+) AS Recency,
+COUNT(DISTINCT Order_ID) AS Frequency,
+SUM(Sales) AS Monetary
 FROM superstore_clean
-GROUP BY Customer_ID, Customer_Name),
-RFM_score_table as (
-
-select top(10) Customer_ID,
+GROUP BY Customer_ID, Customer_Name
+),
+RFM_score_table AS (
+SELECT
+Customer_ID,
 Customer_Name,
 Recency,
 Frequency,
 Monetary,
-ntile(5) over( order by Monetary asc,Customer_ID ASC) as M_Score,
-ntile(5) over( order by Recency desc,Customer_ID ASC) as R_score,
-ntile(5) over( order by Frequency asc,Customer_ID ASC) as F_score
-from RFM_table)
-select 
+NTILE(5) OVER (
+ORDER BY Recency DESC, Customer_ID ASC
+) AS R_Score,
+NTILE(5) OVER (
+ORDER BY Frequency ASC, Customer_ID ASC
+) AS F_Score,
+NTILE(5) OVER (
+ORDER BY Monetary ASC, Customer_ID ASC
+) AS M_Score
+FROM RFM_table
+),
+RFM_Combined AS (
+SELECT
+*,
+R_Score + F_Score + M_Score AS RFM_Score
+FROM RFM_score_table
+)
+SELECT TOP (10)
 Customer_ID,
 Customer_Name,
-recency,
+Recency,
 Frequency,
 Monetary,
-M_score,
-R_score,
-F_score,
-M_score + R_score + F_score as RFM_Score
-from RFM_score_table
-order by RFM_Score desc,monetary desc, customer_id asc
+R_Score,
+F_Score,
+M_Score,
+RFM_Score
+FROM RFM_Combined
+ORDER BY
+RFM_Score DESC,
+Monetary DESC,
+Customer_ID ASC
 ```
 
 
