@@ -1671,6 +1671,223 @@ RFM_Score DESC,
 Monetary DESC,
 Customer_ID ASC
 ```
+## Key Business Insights
+
+The analysis of 9,342 cleaned order-line records, 4,844 orders, and 793 unique customers revealed several important patterns in customer behavior, profitability, retention, and sales contribution.
+
+### 1. High Customer Sales Do Not Always Translate into High Profitability
+
+Customer revenue alone does not provide a complete picture of customer value.
+
+- Sean Miller generated the highest customer sales at **$24,989.86**, but recorded a total loss of **-$1,994.04**.
+- Tamara Chand generated **$18,916.47** in sales and the highest total profit among customers, at **$8,925.51**.
+- Cindy Stewart generated $5,690.06 in sales but recorded a loss of **-$6,626.39**.
+- Grant Thornton also demonstrated substantial sales of $9,351.21 while generating a loss of **-$4,108.66**.
+
+These examples demonstrate that high-revenue customers are not necessarily profitable customers.
+
+**Business Recommendation:**
+- Evaluate customer performance using Sales, Profit, Profit Margin, and Order Frequency together.
+- Investigate high-revenue customers with negative profit.
+- Review discount levels, product mix, and shipping costs to identify potential sources of unprofitability.
+- Develop customer-specific pricing and retention strategies based on profitability rather than sales volume alone.
+
+### 2. Customer Acquisition Declined While Returning Customers Became More Important
+
+New customer acquisition decreased considerably over the observed period.
+
+| Year | New Customers | Active Customers | Returning Customers | Returning Customer Rate |
+|---|---:|---:|---:|---:|
+| 2014 | 585 | 585 | 0 | 0% |
+| 2015 | 141 | 565 | 424 | 75.04% |
+| 2016 | 55 | 627 | 572 | 91.23% |
+| 2017 | 12 | 686 | 674 | 98.25% |
+
+Key observations:
+- New customer acquisition declined from 585 customers in 2014 to only 12 in 2017.
+- The active customer base increased from 585 to 686.
+- Returning customers represented 98.25% of active customers in 2017.
+
+The business increasingly relied on existing customers rather than newly acquired customers.
+
+**Business Recommendation:**
+- Maintain customer retention and loyalty initiatives.
+- Strengthen customer acquisition strategies to attract new customers.
+- Introduce second-purchase incentives to encourage new customers to purchase again.
+- Monitor acquisition and returning customer metrics separately to identify changes in customer growth.
+
+### 3. Sales Are Not Highly Concentrated Among a Small Group of Customers
+
+Customer sales contribution and Pareto analysis revealed relatively low customer concentration.
+
+- The highest-revenue customer contributed approximately **1.14%** of total sales.
+- The top 10 customers accounted for only **6.99%** of total sales.
+- The top 20% of customers (159 customers) generated **48.42%** of total sales.
+
+The Pareto analysis showed that cumulative sales contribution reached **80.04% at the 394th customer**, Nick Radford.
+
+| Pareto Metric | Result |
+|---|---:|
+| Total Customers | 793 |
+| Customers Required to Reach 80% Sales Contribution | 394 |
+| Customer Share | 49.68% |
+| Cumulative Sales Contribution | 80.04% |
+
+This indicates that approximately half of the customer base generates 80% of total sales. Therefore, the dataset does not follow the traditional 80/20 Pareto distribution.
+
+**Business Recommendation:**
+- Avoid focusing retention efforts exclusively on a small group of top customers.
+- Develop strategies for different customer value groups.
+- Increase the purchasing frequency and average order value of medium-value customers.
+- Continue monitoring customer concentration to identify potential changes in revenue dependency.
+
+### 4. A Significant Share of Customers Is Inactive or at Risk
+
+Customers were classified according to the number of days since their last purchase, using December 30, 2017, as the reference date.
+
+| Customer Status | Customers | Percentage |
+|---|---:|---:|
+| Active | 429 | 54.10% |
+| At Risk | 154 | 19.42% |
+| High Risk | 104 | 13.11% |
+| Dormant | 106 | 13.37% |
+| **Total** | **793** | **100%** |
+
+A total of **364 customers (45.90%)** were classified as At Risk, High Risk, or Dormant.
+
+Segment-level inactivity analysis also revealed differences:
+
+| Customer Segment | At Risk + High Risk + Dormant |
+|---|---:|
+| Consumer | 45.72% |
+| Corporate | 44.49% |
+| Home Office | 48.65% |
+
+Home Office had the highest combined inactivity-risk share, while Consumer had the highest High Risk percentage.
+
+**Business Recommendation:**
+- Prioritize re-engagement campaigns for Home Office customers.
+- Send personalized reminders and targeted offers to At Risk customers.
+- Evaluate the historical profitability of Dormant customers before investing in win-back campaigns.
+- Monitor High Risk Consumer customers separately.
+
+*Note: These classifications represent inactivity-based risk categories, not confirmed customer churn. The dataset does not contain an explicit churn indicator.*
+
+### 5. Loyal Customers Generate the Highest Total Sales and Profit, While Champions Have the Highest Average Customer Value
+
+RFM analysis identified seven customer segments based on Recency, Frequency, and Monetary scores.
+
+| RFM Segment | Customers | Avg. Recency (Days) | Avg. Frequency | Avg. Monetary | Total Sales | Total Profit |
+|---|---:|---:|---:|---:|---:|---:|
+| Loyal Customers | 165 | 104.42 | 8.38 | $3,819.34 | $630,190.52 | $84,746.79 |
+| Champions | 100 | 25.73 | 9.18 | $5,079.78 | $507,978.20 | $59,648.81 |
+| Potential Loyalists | 111 | 27.31 | 5.37 | $2,511.84 | $278,814.55 | $38,250.47 |
+| Hibernating | 174 | 387.23 | 3.57 | $1,554.97 | $270,564.46 | $24,342.69 |
+| Others | 122 | 68.51 | 5.57 | $2,140.99 | $261,200.33 | $20,645.12 |
+| At Risk | 83 | 263.61 | 6.31 | $2,160.50 | $179,321.37 | $31,148.42 |
+| New Customers | 38 | 25.76 | 3.24 | $1,486.69 | $56,494.10 | $11,914.68 |
+
+Key observations:
+- Loyal Customers generated the highest total sales and profit.
+- Champions had the highest average Monetary value and purchase Frequency.
+- Hibernating was the largest segment, with 174 customers.
+- At Risk customers had an average Frequency of 6.31, indicating relatively frequent historical purchasing behavior despite their recent inactivity.
+- New Customers represented the smallest segment, with 38 customers.
+
+**Business Recommendation:**
+- **Champions:** Maintain loyalty through VIP rewards, exclusive offers, and personalized experiences.
+- **Loyal Customers:** Encourage continued purchasing through loyalty programs, cross-selling, and upselling.
+- **Potential Loyalists:** Use targeted recommendations and repeat-purchase incentives.
+- **New Customers:** Introduce welcome campaigns and second-purchase offers.
+- **At Risk:** Launch personalized re-engagement campaigns.
+- **Hibernating:** Prioritize win-back campaigns for customers with stronger historical profitability.
+- **Others:** Monitor purchasing behavior and identify opportunities to improve customer engagement.
+
+### 6. Consumer Is the Largest Customer Segment, While Home Office Has the Highest Average Profit per Order
+
+Customer segment analysis revealed differences in customer contribution and purchasing value.
+
+| Segment | Customers | Orders | Total Sales | Total Profit | Average Order Value | Avg. Profit per Order |
+|---|---:|---:|---:|---:|---:|---:|
+| Consumer | 409 | 2,487 | $1,094,943.34 | $126,080.54 | $440.27 | $50.70 |
+| Corporate | 236 | 1,477 | $682,937.76 | $88,503.28 | $462.38 | $59.92 |
+| Home Office | 148 | 880 | $406,682.44 | $56,113.14 | $462.14 | $63.76 |
+
+Key observations:
+- Consumer accounted for the largest customer base, sales, and total profit.
+- Corporate had the highest Average Order Value.
+- Home Office had the highest Average Profit per Order despite having the smallest customer base.
+
+**Business Recommendation:**
+- Maintain the Consumer segment's strong sales contribution through retention and repeat-purchase initiatives.
+- Develop strategies to increase order value among Corporate customers.
+- Explore opportunities to expand the Home Office customer base while maintaining its relatively high profit per order.
+
+### 7. High Profit Margin Does Not Necessarily Mean High Customer Value
+
+Customer-level profitability analysis showed that margin percentage alone can be misleading.
+
+For example:
+- Jenna Caffey had a profit margin of **47.53%**, but generated only $1,058.11 in sales.
+- Tamara Chand had a similar margin of **47.18%**, but generated $18,916.47 in sales and $8,925.51 in profit.
+
+**Business Recommendation:**
+- Evaluate customer profitability using both absolute and relative measures.
+- Consider Total Profit, Total Sales, and Profit Margin together.
+- Avoid prioritizing customers based solely on high margin percentages.
+
+### 8. Customer Product Preferences Are Distributed Across Three Categories
+
+Based on each customer's highest-sales category, the distribution was:
+
+| Dominant Sales Category | Customers | Percentage |
+|---|---:|---:|
+| Furniture | 291 | 36.70% |
+| Office Supplies | 267 | 33.67% |
+| Technology | 235 | 29.63% |
+| **Total** | **793** | **100%** |
+
+Furniture was the dominant sales category for the largest number of customers, followed by Office Supplies and Technology.
+
+**Business Recommendation:**
+- Use customer-level category preferences to support personalized product recommendations.
+- Develop category-specific cross-selling campaigns.
+- Recommend complementary products from other categories to increase customer order value.
+- Analyze category preferences alongside customer profitability before designing promotional campaigns.
+
+*Note: Dominant category is determined by each customer's highest total sales category, not by the number of units purchased.*
+
+---
+
+## Overall Business Recommendations
+
+Based on the findings across customer-level, retention, profitability, and RFM analyses, the following actions are recommended:
+
+1. **Improve Customer Profitability Monitoring:** Evaluate customers using revenue, profit, margin, and purchasing behavior rather than sales alone.
+
+2. **Strengthen Customer Retention:** Maintain relationships with Loyal Customers and Champions while developing targeted re-engagement strategies for At Risk and Hibernating customers.
+
+3. **Improve New Customer Acquisition:** Address the observed decline in new customer acquisition through targeted marketing and acquisition-channel analysis.
+
+4. **Develop Segment-Specific Strategies:** Apply different marketing and retention strategies to Consumer, Corporate, and Home Office customers.
+
+5. **Use RFM-Based Marketing:** Personalize campaigns according to customer purchasing recency, frequency, and monetary value.
+
+6. **Optimize Customer Product Recommendations:** Use customers' dominant product categories to improve cross-selling and upselling opportunities.
+
+7. **Monitor Customer Concentration:** Track sales contribution across customer groups instead of relying exclusively on a small number of top customers.
+
+8. **Investigate Unprofitable Customer Relationships:** Review discounts, product mix, and shipping costs to identify potential opportunities to improve profitability.
+
+## Conclusion
+
+This Customer Analytics project demonstrates how SQL-based customer analysis can support better business decisions by identifying valuable customers, evaluating profitability, understanding purchasing behavior, and assessing inactivity-based retention risks.
+
+The analysis revealed that high sales do not always translate into high profitability, returning customers became increasingly important over the observed period, and customer revenue was not concentrated among a small group of customers.
+
+RFM segmentation further highlighted the importance of distinguishing between high-value active customers and customers who may require re-engagement.
+
+Overall, the findings provide a data-driven foundation for improving customer retention, increasing customer value, optimizing marketing strategies, and supporting long-term business profitability.
 
 
 
