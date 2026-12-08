@@ -1889,6 +1889,176 @@ RFM segmentation further highlighted the importance of distinguishing between hi
 
 Overall, the findings provide a data-driven foundation for improving customer retention, increasing customer value, optimizing marketing strategies, and supporting long-term business profitability.
 
+## Power BI Dashboard
+
+The Power BI dashboard consists of six interactive pages, each focusing on a different aspect of customer analytics. It helps evaluate customer value, profitability, acquisition, retention, behavioral segments, inactivity risk, and product category preferences.
+
+---
+
+### 1. Customer Overview
+
+![Customer Overview](Customers_overview.png)
+
+**Key Insights**
+
+- The cleaned dataset contains **793 unique customers** and **4,844 orders**, generating **$2,184,563.54 in sales** and **$270,696.97 in profit**.
+- The overall profit margin is **12.39%**, with an average order value of **$450.98**.
+- Customer segments contribute differently to business performance:
+  - Consumer generates the highest total sales and profit.
+  - Home Office has the highest average profit per order at **$63.76**.
+  - Corporate has the highest average order value at **$462.38**.
+- The dashboard provides an overview of monthly sales trends and performance across product categories, customer segments, and regions.
+
+**Business Recommendations**
+
+- Monitor sales and profit trends regularly to identify changes in business performance.
+- Maintain the Consumer segment as a major revenue contributor while exploring opportunities to grow Corporate and Home Office customers.
+- Investigate which products and regions generate the strongest profit margins, not just the highest sales.
+- Use the dashboard filters to compare performance across different years, regions, and customer segments.
+
+---
+
+### 2. Sales & Profitability
+
+![Sales and Profitability](Sales_and_Profitability.png)
+
+**Key Insights**
+
+- Sean Miller is the highest-sales customer, contributing **$24,989.86** in sales, but has a negative total profit of **-$1,994.04**.
+- Tamara Chand generates the highest customer-level profit at **$8,925.51**.
+- The highest-sales customer contributes only **1.14%** of total sales, indicating that revenue is distributed across a broad customer base.
+- The Pareto analysis shows that the top 20% of customers contribute **48.42%** of total sales.
+- Approximately **49.68% of customers (394 out of 793)** are required to reach 80% of cumulative sales.
+- The dataset does not follow the traditional 80/20 pattern: sales are less concentrated among a small group of customers.
+
+**Business Recommendations**
+
+- Evaluate customers using both sales and profitability instead of relying on revenue alone.
+- Investigate high-sales customers with negative profit and review their discount levels, product mix, and order characteristics.
+- Develop targeted strategies for profitable high-value customers to strengthen long-term relationships.
+- Use the Pareto analysis to identify important customer groups, but avoid allocating resources based only on the assumption that 20% of customers generate 80% of revenue.
+
+---
+
+### 3. Acquisition & Retention
+
+![Acquisition and Retention](Acquisition_and_Retention.png)
+
+**Key Insights**
+
+- The dataset contains **793 customers**, of whom **780 (98.36%)** are repeat customers and **13 (1.64%)** are one-time customers.
+- New customer acquisition declined considerably over the observed period:
+  - 2014: 585 new customers
+  - 2015: 141 new customers
+  - 2016: 55 new customers
+  - 2017: 12 new customers
+- Despite the decline in new customer acquisition, the active customer base increased from **585 in 2014 to 686 in 2017**.
+- The returning customer rate increased from **75.04% in 2015 to 98.25% in 2017**.
+- The business became increasingly dependent on its existing customer base.
+
+**Business Recommendations**
+
+- Strengthen customer acquisition activities to address the continuous decline in new customers.
+- Maintain customer loyalty through personalized offers, relevant promotions, and consistent customer engagement.
+- Identify successful acquisition channels and evaluate their contribution to attracting valuable customers.
+- Monitor new and returning customers separately to balance customer acquisition and retention efforts.
+
+*Note: Returning Customer Rate represents the share of active customers who had purchased in previous years. It is not a formal cohort retention rate.*
+
+---
+
+### 4. RFM Analysis
+
+![RFM Analysis](RFM_Analysis.png)
+
+**Key Insights**
+
+- Customers were segmented using Recency, Frequency, and Monetary (RFM) analysis.
+- The largest segment is **Hibernating Customers**, with **174 customers**.
+- **Loyal Customers** represent 165 customers and generate the highest total sales (**$630,190.52**) and profit (**$84,746.79**) among all RFM segments.
+- **Champions** consist of 100 customers and have the highest average monetary value (**$5,079.78**) and average purchase frequency (**9.18 orders**).
+- **At Risk Customers** include 83 customers, with an average purchase frequency of **6.31 orders**. This suggests that some previously engaged customers have not purchased recently.
+- Potential Loyalists account for 111 customers, representing an opportunity to develop stronger customer relationships.
+
+**Business Recommendations**
+
+- Reward Champions with exclusive benefits and personalized experiences to maintain their engagement.
+- Focus on retaining Loyal Customers because they generate the highest total sales and profit.
+- Develop targeted reactivation campaigns for At Risk Customers, particularly those with high historical purchase frequency or monetary value.
+- Encourage Potential Loyalists to make additional purchases through relevant product recommendations and personalized offers.
+- Evaluate Hibernating Customers based on their historical profitability before investing in reactivation campaigns.
+
+---
+
+### 5. Customer Inactivity & Risk
+
+![Customer Inactivity and Risk](Customer_Inactivity_and_Risk.png)
+
+**Key Insights**
+
+- Based on the dataset reference date of December 30, 2017, customers were classified according to their purchase inactivity:
+  - Active: 429 customers (54.10%)
+  - At Risk: 154 customers (19.42%)
+  - High Risk: 104 customers (13.11%)
+  - Dormant: 106 customers (13.37%)
+- **364 customers (45.90%)** fall into the At Risk, High Risk, or Dormant categories.
+- Home Office has the highest combined share of non-active customers at **48.65%**.
+- Consumer has the highest High Risk customer share at **13.94%**.
+- Risk groups have different historical profitability levels, meaning inactivity alone does not indicate whether a customer is financially valuable.
+
+**Business Recommendations**
+
+- Prioritize At Risk customers with personalized engagement campaigns before they become dormant.
+- Identify High Risk customers with strong historical sales or profit and offer relevant incentives to encourage repeat purchases.
+- Develop targeted retention strategies for the Home Office segment, which has the highest combined non-active share.
+- Evaluate Dormant customers based on their previous profitability before allocating reactivation resources.
+- Monitor inactivity levels regularly to identify changes in customer engagement.
+
+*Note: These categories represent inactivity-based risk classifications, not confirmed customer churn. The analysis uses December 30, 2017 as its reference date.*
+
+---
+
+### 6. Customer Preferences
+
+![Customer Preferences](Customer_preferences.png)
+
+**Key Insights**
+
+- Furniture is the most preferred category, selected by **291 customers (36.70%)**.
+- Office Supplies is preferred by **267 customers (33.67%)**, while Technology is preferred by **235 customers (29.63%)**.
+- Customer preferences differ across segments:
+  - Consumer: Furniture 154, Office Supplies 131, Technology 124.
+  - Corporate: Furniture 88, Office Supplies 87, Technology 61.
+  - Home Office: Furniture 49, Office Supplies 49, Technology 50.
+- Consumer customers show the strongest preference for Furniture.
+- Home Office customers have an almost evenly distributed preference across all three categories.
+- The overall segment analysis shows that Consumer generates the highest total sales and profit, while Home Office has the highest average profit per order.
+
+**Business Recommendations**
+
+- Use customer category preferences to create personalized product recommendations and targeted marketing campaigns.
+- Develop Furniture-focused campaigns for Consumer customers, while considering the balanced category preferences of Home Office customers.
+- Explore opportunities to increase Technology purchases among Corporate customers.
+- Combine category preferences with customer profitability to prioritize commercially valuable customer groups.
+- Continue monitoring purchasing behavior because a customer's preferred category does not mean they purchase exclusively from that category.
+
+---
+
+**Power BI File**
+
+The complete Power BI report is available in the repository:
+
+**[Download Power BI Report](project_one.pbix)**
+
+
+## Conclusion
+
+This project demonstrates an end-to-end customer analytics workflow using SQL Server and Power BI, from data cleaning and validation to customer segmentation, profitability analysis, retention analysis, and interactive dashboard development.
+
+The analysis highlights the importance of looking beyond total sales. Customer profitability, repeat purchasing behavior, inactivity, and product preferences provide additional insights that can support more effective business decisions.
+
+The findings suggest that the business should strengthen customer retention, improve acquisition efforts, prioritize profitable customer relationships, and use customer preferences to support more personalized marketing strategies.
+
 
 
 
